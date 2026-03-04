@@ -1,0 +1,118 @@
+const characters = [
+    { 
+        name: "Evil Goblin",
+        health: 90,
+        minDamage: 20,
+        maxDamage: 55,
+        onWin: "That's why I am the best!",
+        introduce: function() {
+            console.log("I am " + this.name + 
+                       ". My min damage is " + this.minDamage + 
+                        " and my max damage is " + this.maxDamage + ". " + "My health is " + this.health);
+        }
+    },
+    
+    
+    {
+        name: "Good Knight",
+        health: 115,
+        minDamage: 15,
+        maxDamage: 45,
+        onWin: "It's good night for you!",
+        introduce: function() {
+            console.log("I am " + this.name + ". " + "After I am through with you, it is going to be good night." + " My minDamage is " + this.minDamage + " and my maxDamage is " + this.maxDamage + ". My health is " + this.health + "." );
+        }
+        
+    },
+    
+    
+    {
+        name: "Mr.Wood", 
+        health: 120,
+        minDamage: 20,
+        maxDamage: 30,
+        onWin: "Maybe learn some indentation!",
+        introduce: function() {
+          console.log("I am " + this.name + ". " + "Computer Science ROCKS! " + "My minDamage is " + this.minDamage + "and my maxDamage is " + this.maxDamage + ". My health is " + this.health );
+        }
+    },
+    
+    
+    { 
+        name: "Coder",
+        health: 100,
+        minDamage: 20,
+        maxDamage: 40,
+        onWin: "Error You loose!",
+        introduce: function() {
+            console.log("I am " + this.name + ". " + "Prepare to be deleted! " + "My minDamage is " + this.minDamage + " and my maxDamage is " + this.maxDamage + ". My health is " + this.health + ".");
+        }
+        
+    }
+    
+];
+function main() {
+    characters[0].introduce();
+    console.log("--------------------------------------------------------------------------------")
+    characters[1].introduce();
+    console.log("--------------------------------------------------------------------------------")
+    characters[2].introduce();
+    console.log("--------------------------------------------------------------------------------")
+    characters[3].introduce();
+    console.log("--------------------------------------------------------------------------------")
+    let c1 = readInt("Choose a character 0-3 , 0 is the the first one and so on! ");
+    let c2 = Randomizer.nextInt(0, characters.length - 1);
+    while (c1 == c2) {
+        c2 = Randomizer.nextInt(0, characters.length - 1);
+    }
+    let c1Points = Randomizer.nextInt(10,30);
+    let c2Points = Randomizer.nextInt(10,30);
+    if (c1Points > c2Points) {
+         while (characters[c1].health > 0 && characters[c2].health > 0) {
+        battle(characters[c1], characters[c2]);
+    }
+    } else {
+         while (characters[c1].health > 0 && characters[c2].health > 0) {
+        battle(characters[c2], characters[c1]);
+    }
+}
+}
+
+function battle (char1, char2) {
+    let damageOne = Randomizer.nextInt(char1.minDamage,char1.maxDamage);
+    char2.health = char2.health - damageOne;
+    console.log(char1.name + " attacks for " + damageOne + ". " + char2.name + " health remaining " + char2.health);
+    if  (Randomizer.nextInt(1,10) == 1) {
+            let healAmountOne = Randomizer.nextInt(10,20)
+            char1.health += healAmountOne;
+            console.log(char1.name + " heals health by " + healAmountOne + ". Health is now " + char1.health);
+        }
+    
+    if (char2.health < 0 ) {
+        console.log("-----------")
+        console.log(char1.onWin)
+        console.log(char1.name + " wins the battle")
+        return;
+    }
+    let damageTwo = Randomizer.nextInt (char2.minDamage,char2.maxDamage);
+    char1.health = char1.health - damageTwo;
+    console.log (char2.name + " attacks for " + damageTwo + ". " + char1.name + " health remaining " + char1.health);
+    
+    if (Randomizer.nextInt(1,10) == 1) {
+            let healAmountTwo = Randomizer.nextInt(10,20)
+            char2.health += healAmountTwo;
+            console.log(char2.name + " heals health by " + healAmountTwo + ". Health is now " + char1.health);
+    }
+    if (char1.health < 0) {
+        console.log("-----------")
+        console.log(char2.onWin)
+        console.log(char2.name + " wins the battle!")
+        return;
+    }
+}
+
+
+
+
+
+main();
